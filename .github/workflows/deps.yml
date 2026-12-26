@@ -1,13 +1,12 @@
 # Dependency checks from al-maisan/ci (README there): govulncheck, Go patch
-# releases, distro Go builds, Telegram alerts. Every 6 hours, on pull
-# requests, and a weekly "OK" message on Mondays.
+# releases, distro Go builds. Every 6 hours and on pull requests; failures
+# and Dependabot PRs reach the daily Telegram digest of al-maisan/ci.
 name: deps
 
 on:
   pull_request:
   schedule:
     - cron: "35 */6 * * *"
-    - cron: "47 7 * * 1"
   workflow_dispatch:
 
 permissions: {}
@@ -18,10 +17,6 @@ concurrency:
 
 jobs:
   deps:
-    uses: al-maisan/ci/.github/workflows/go-deps.yml@612caf42fe97d6c780bbd92071dcb59d98b05bfc # v1.3.0
+    uses: al-maisan/ci/.github/workflows/go-deps.yml@976e7dde73ebb234267bdc5bcac12c4803b7c9cf # v2.0.0
     with:
       distro-images: '[]'
-      heartbeat: ${{ github.event.schedule == '47 7 * * 1' }}
-    secrets:
-      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
