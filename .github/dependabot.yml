@@ -21,3 +21,16 @@ updates:
     cooldown: { default-days: 7 }
     groups:
       actions: { patterns: ["*"] }
+  - package-ecosystem: npm
+    directory: /dws
+    schedule: { interval: weekly, day: monday }
+    assignees: [al-maisan]
+    cooldown: { default-days: 7 }
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      npm-minor-patch:
+        update-types: [minor, patch]
+      npm-major:
+        update-types: [major]
