@@ -32,5 +32,3 @@ updates:
         patterns: ["*"]
       npm-minor-patch:
         update-types: [minor, patch]
-      npm-major:
-        update-types: [major]
