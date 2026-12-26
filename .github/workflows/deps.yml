@@ -6,18 +6,22 @@ name: deps
 on:
   pull_request:
   schedule:
-    - cron: "17 */6 * * *"
-    - cron: "41 7 * * 1"
+    - cron: "35 */6 * * *"
+    - cron: "47 7 * * 1"
   workflow_dispatch:
 
 permissions: {}
 
+concurrency:
+  group: deps-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   deps:
-    uses: al-maisan/ci/.github/workflows/go-deps.yml@7479095fb276e75ce302e634818369c07c88562c # v1.2.1
+    uses: al-maisan/ci/.github/workflows/go-deps.yml@612caf42fe97d6c780bbd92071dcb59d98b05bfc # v1.3.0
     with:
       distro-images: '[]'
-      heartbeat: ${{ github.event.schedule == '41 7 * * 1' }}
+      heartbeat: ${{ github.event.schedule == '47 7 * * 1' }}
     secrets:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

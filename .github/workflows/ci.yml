@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   ci:
-    uses: al-maisan/ci/.github/workflows/go-ci.yml@7479095fb276e75ce302e634818369c07c88562c # v1.2.1
+    uses: al-maisan/ci/.github/workflows/go-ci.yml@612caf42fe97d6c780bbd92071dcb59d98b05bfc # v1.3.0
     with:
       golangci-lint: v2.16.0
 
@@ -42,10 +42,22 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - id: go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version-file: .go-version
           cache: false
+      # Read-only: the Go cache that go-ci saves on main (same key format,
+      # al-maisan/ci README); this job never saves one.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/go-build
+            ~/go/pkg/mod
+          key: go-${{ runner.os }}-${{ steps.go.outputs.go-version }}-${{ hashFiles('**/go.mod', '**/go.sum') }}
+          restore-keys: |
+            go-${{ runner.os }}-${{ steps.go.outputs.go-version }}-
+            go-${{ runner.os }}-
       - env:
           PG: ${{ job.services.postgres.id }}
         run: docker exec -i "$PG" psql -v ON_ERROR_STOP=1 -q -U postgres -d dwsdb < deployments/db/01-schema.sql
