@@ -1,0 +1,3 @@
+# actionlint v1.7.12 does not know the ubuntu-26.04 runner image yet.
+self-hosted-runner:
+  labels: [ubuntu-26.04]

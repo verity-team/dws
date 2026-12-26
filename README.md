@@ -52,6 +52,12 @@ has to restart them.
   they need a database loaded with the schema (`make run_db`) and **truncate
   its tables, so never point them at a production database**. The connection
   defaults to the docker database; override it with `DWS_TEST_DB_DSN`.
+- `make ci` -- what CI runs on every pull request (golangci-lint, the unit
+  tests with `-race`, the build), through
+  [al-maisan/ci](https://github.com/al-maisan/ci); CI also runs the database
+  tests against a throwaway PostgreSQL 14, and the `deps` workflow checks for
+  vulnerabilities and Go patch releases
+  ([process](https://github.com/al-maisan/ci#process)).
 
 ## documentation
 
