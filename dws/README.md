@@ -1,3 +1,7 @@
+> [!WARNING]
+> **This frontend is just an example and is UNMAINTAINED.**
+> It gets no feature work, no CI build and no major dependency updates.
+
 ## Prerequisite
 
 - [Node.js 20.10.0 (LTS)](https://nodejs.org/en)
