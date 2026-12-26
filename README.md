@@ -1,5 +1,9 @@
 # truth memes donation web site
 
+> [!WARNING]
+> **The frontend in `dws/` is just an example and is UNMAINTAINED.**
+> It gets no feature work, no CI build and no major dependency updates.
+
 The donation site of the TRUTH token sale. Donors send ETH, USDT or USDC to the
 receiving address; the backend detects the donations on chain, prices them
 and issues tokens against a price ladder, and the web site shows prices, the
@@ -12,7 +16,7 @@ campaign and each donor's history.
 | `buck` | Ethereum crawler, run as three processes: *latest* (records new donations as `unconfirmed`), *finalized* (confirms them, keeps the campaign totals and the token price) and *old-unconfirmed* (re-examines donations that stay unconfirmed) |
 | `pulitzer` | writes the ETH/USD price (median of six exchanges) every minute and backfills the prices `buck` asks for |
 | `delphi` | the REST API the web site uses (spec: [`api/delphi.yaml`](api/delphi.yaml)) |
-| `dws/` | the web site (Next.js), see [`dws/README.md`](dws/README.md) |
+| `dws/` | example web site (Next.js), **unmaintained**, see [`dws/README.md`](dws/README.md) |
 | `cmd/tt` | a small tool that signs `delphi` requests the way the web site does |
 | postgres | all state; schema: [`deployments/db/01-schema.sql`](deployments/db/01-schema.sql) |
 
