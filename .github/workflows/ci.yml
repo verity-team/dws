@@ -1,0 +1,52 @@
+# Build and test through al-maisan/ci (README there): `make ci`, then
+# actionlint and zizmor on .github.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci:
+    uses: al-maisan/ci/.github/workflows/go-ci.yml@5bf518b2da1111f9d8eb97c69b8162c50527c5c9 # v1.1.0
+    with:
+      golangci-lint: v2.16.0
+
+  # The database integration tests (README, tests) against a throwaway
+  # PostgreSQL 14 (as deployments/docker/db.yaml) with the shipped schema.
+  # Synthetic data, local only, no secret.
+  dbtest:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions: {}
+    services:
+      postgres:
+        # postgres:14, pinned by digest (multi-arch index).
+        image: postgres:14@sha256:c0e9c0e9bac7e4c1834b698217a03ee5c708de30d313c84a506972de0e24b059
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: dwsdb
+        ports:
+          - 127.0.0.1:27501:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: .go-version
+          cache: false
+      - env:
+          PG: ${{ job.services.postgres.id }}
+        run: docker exec -i "$PG" psql -v ON_ERROR_STOP=1 -q -U postgres -d dwsdb < deployments/db/01-schema.sql
+      - run: go test -race -tags dbtest -count=1 ./...
