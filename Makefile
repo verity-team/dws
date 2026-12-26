@@ -1,4 +1,4 @@
-.PHONY: all build 
+.PHONY: all build lint test ci
 
 BIN_DIR := ./bin
 version := $(shell git rev-parse --short=12 HEAD)
@@ -68,4 +68,8 @@ run_buck_old_unconfirmed:
 	bin/buck --monitor-old-unconfirmed 2>&1 | tee /tmp/buck-old_unconfirmed-`date +'%Y-%m-%d_%H-%M-%S'`.log
 
 test: lint
-	go test ./...
+	go test -race ./...
+
+# What CI runs (al-maisan/ci go-ci.yml; needs golangci-lint).
+ci: test
+	go build ./...
