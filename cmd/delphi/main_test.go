@@ -117,7 +117,7 @@ func TestRateLimitLeavesRoomForTheFrontend(t *testing.T) {
 // sent to it.
 func testEcho(t *testing.T) *echo.Echo {
 	t.Helper()
-	swagger, err := api.GetSwagger()
+	swagger, err := api.GetSpec()
 	require.NoError(t, err)
 	swagger.Servers = nil
 	return newEcho(swagger, server.NewDelphiServer(nil))
