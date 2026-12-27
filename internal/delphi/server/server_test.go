@@ -455,7 +455,7 @@ func TestIsValidAffiliateCode(t *testing.T) {
 
 // the handler re-applies the rules of api/delphi.yaml; the two must not drift
 func TestConnectionRequestRulesMatchTheSpec(t *testing.T) {
-	swagger, err := api.GetSwagger()
+	swagger, err := api.GetSpec()
 	require.NoError(t, err)
 	props := swagger.Components.Schemas["connection_request"].Value.Properties
 	require.NotNil(t, props["code"].Value.MaxLength)
@@ -724,7 +724,7 @@ func TestUserDataRejectsAnOffsetOverTheCap(t *testing.T) {
 // the handler re-applies the offset cap of api/delphi.yaml; the two must not
 // drift
 func TestUserDataOffsetCapMatchesTheSpec(t *testing.T) {
-	swagger, err := api.GetSwagger()
+	swagger, err := api.GetSpec()
 	require.NoError(t, err)
 	op := swagger.Paths.Find("/user/data/{address}").Get
 	p := op.Parameters.GetByInAndName("query", "offset")

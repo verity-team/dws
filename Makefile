@@ -41,8 +41,8 @@ destroy_db:
 	$(COMPOSE_CMD) -f $(DOCKER_COMPOSE_FOLDER)/db.yaml down -v
 
 codegen:
-	oapi-codegen -config configs/models.cfg.yaml api/delphi.yaml
-	oapi-codegen -config configs/server.cfg.yaml api/delphi.yaml
+	go run github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@v2.9.0 -config configs/models.cfg.yaml api/delphi.yaml
+	go run github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@v2.9.0 -config configs/server.cfg.yaml api/delphi.yaml
 
 lint:
 	golangci-lint run
