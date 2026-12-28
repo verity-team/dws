@@ -1,13 +1,13 @@
-# truth memes donation web site
+# dws: truth memes donation backend
 
 > [!WARNING]
 > **The frontend in `dws/` is just an example and is UNMAINTAINED.**
 > It gets no feature work, no CI build and no major dependency updates.
 
-The donation site of the TRUTH token sale. Donors send ETH, USDT or USDC to the
+The backend of the TRUTH token sale. Donors send ETH, USDT or USDC to the
 receiving address; the backend detects the donations on chain, prices them
-and issues tokens against a price ladder, and the web site shows prices, the
-campaign and each donor's history.
+and issues tokens against a price ladder, and its API (`delphi`) gives a web
+site the prices, the campaign and each donor's history.
 
 ## components
 

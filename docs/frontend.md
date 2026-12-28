@@ -1,6 +1,6 @@
 # Frontend behaviour
 
-What the donation web site (`dws/`, Next.js) does against the `delphi` API.
+What the example web site (`dws/`, Next.js) does against the `delphi` API.
 How to build and run it is in [`dws/README.md`](../dws/README.md); the API
 itself is described in [api.md](api.md).
 

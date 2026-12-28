@@ -239,7 +239,7 @@ an **in-process, in-memory** store. Two consequences:
    header is attacker controlled, and an identifier taken from it can be
    rotated at will, which would leave the limiter with nothing to limit.
 
-The numbers are deliberately generous because the donation web site talks to
+The numbers are deliberately generous because the web site talks to
 this API from its own (server side) Next.js route handlers: in the normal case
 every legitimate request arrives from the handful of frontend egress addresses
 rather than from the end users. One browser session costs roughly three

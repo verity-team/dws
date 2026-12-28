@@ -94,7 +94,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
   - Private environment variables, use on the backend side
 
-    - `DWS_API_URL`: Donation Website API server's URL
+    - `DWS_API_URL`: URL of the backend API (`delphi`)
 
     - `HOST_URL`: The frontend root URL
 
