@@ -17,6 +17,6 @@ concurrency:
 
 jobs:
   deps:
-    uses: al-maisan/ci/.github/workflows/go-deps.yml@976e7dde73ebb234267bdc5bcac12c4803b7c9cf # v2.0.0
+    uses: al-maisan/ci/.github/workflows/go-deps.yml@90a6a9897ab0babec2dc12a4cb06139b2257e2a3 # v2.0.1
     with:
       distro-images: '[]'
