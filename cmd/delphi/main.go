@@ -46,7 +46,7 @@ const (
 
 	// Per-IP rate limit. This is an *in-process, per-instance* budget, not a
 	// global one -- see docs/architecture.md. The numbers are deliberately generous: the
-	// donation web site talks to this API from its own (server side) Next.js
+	// web site talks to this API from its own (server side) Next.js
 	// route handlers, so in the normal case every legitimate request arrives
 	// from the handful of frontend egress addresses rather than from the end
 	// users. A single browser session costs roughly 3 requests a minute (the

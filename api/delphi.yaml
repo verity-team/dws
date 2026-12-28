@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: delphi (donation web site backend)
+  title: delphi (donation backend API)
   version: '1.0.0'
   contact:
     name: API support
@@ -15,7 +15,7 @@ info:
 
 servers:
 - url: https://api.tm.io/delphi/v1
-  description: delphi (donation web site backend)
+  description: delphi (donation backend API)
 
 paths:
   /wallet/connection:
